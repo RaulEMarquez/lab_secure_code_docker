@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>LAB - Autenticación</title>
+</head>
+    <body class="bg-slate-100">
+
+        <header class="bg-slate-900 text-white shadow-lg ">
+      <div class="flex justify-between items-center px-8 py-6">
+          <div class="max-w-7xl ">
+              <h1 class="text-4xl font-bold">
+                  🔐 LAB Secure Code
+              </h1>
+
+              <p class="text-slate-300 mt-2">
+                  Autenticación y Autorización
+              </p>
+          </div>
+          <div>
+              <a href="./">Menu </a>
+          </div>
+      </div>
+  </header>
+
+        <main class="max-w-xl mx-auto mt-10 bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-bold mb-4">Iniciar sesión</h2>
+
+            <form id="loginForm" class="space-y-4">
+                <input id="username" class="w-full border p-2 rounded" placeholder="Usuario: admin o juan">
+                <input id="password" type="password" class="w-full border p-2 rounded" placeholder="Contraseña: 123456">
+
+                <button class="w-full bg-blue-600 text-white py-2 rounded">
+                    Login
+                </button>
+            </form>
+
+            <button id="getReport" class="hidden mt-4 w-full bg-green-600 text-white py-2 rounded">
+                Ver reporte admin
+            </button>
+
+            <div id="result" class="mt-6 p-4 bg-slate-100 rounded text-sm"></div>
+        </main>
+
+        <script>
+        const loginForm = document.getElementById("loginForm");
+        const getReport = document.getElementById("getReport");
+        const result = document.getElementById("result");
+
+        let token = "";
+
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            const response = await fetch("/api/serve", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+
+            if (!data.ok) {
+                result.innerHTML = `<p class="text-red-600">${data.message}</p>`;
+                return;
+            }
+
+            token = data.token;
+
+            result.innerHTML = `
+                <p class="text-green-700 font-bold">${data.message}</p>
+                <p><strong>Rol:</strong> ${data.role}</p>
+                <p class="mt-2 break-all"><strong>Token:</strong> ${data.token}</p>
+            `;
+
+            getReport.classList.remove("hidden");
+        });
+
+        getReport.addEventListener("click", async () => {
+            const response = await fetch("/api/serve", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ token })
+            });
+
+            const data = await response.json();
+
+            if (!data.ok) {
+                result.innerHTML += `<p class="text-red-600 mt-4">${data.message}</p>`;
+                return;
+            }
+
+            result.innerHTML += `
+                <pre class="mt-4 bg-white p-3 rounded border">${JSON.stringify(data.data, null, 2)}</pre>
+            `;
+        });
+        </script>
+
+    </body>
+</html>

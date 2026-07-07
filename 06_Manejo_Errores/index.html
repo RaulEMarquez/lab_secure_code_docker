@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>LAB Secure Code - Manejo de Errores</title>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-white">
+  <main class="min-h-screen flex items-center justify-center p-6">
+    <section class="w-full max-w-5xl rounded-3xl bg-slate-900 p-8 shadow-2xl">
+      <header class="mb-8 text-center">
+        <p class="text-sm uppercase tracking-[0.3em] text-blue-400">
+          Principio 6
+        </p>
+        <h1 class="mt-3 text-4xl font-black">
+          Manejo Seguro de Errores
+        </h1>
+        <p class="mt-4 text-slate-300">
+          El usuario debe recibir un mensaje claro, pero sin exponer detalles internos del sistema.
+        </p>
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl bg-slate-800 p-6">
+          <h2 class="mb-4 text-2xl font-bold text-red-400">
+            ❌ Error inseguro
+          </h2>
+
+          <p class="mb-4 text-slate-300">
+            Muestra información técnica al usuario.
+          </p>
+
+          <button
+            onclick="loginInseguro()"
+            class="rounded-xl bg-red-600 px-5 py-3 font-bold hover:bg-red-700"
+          >
+            Probar error inseguro
+          </button>
+
+          <pre
+            id="outputInseguro"
+            class="mt-5 min-h-40 whitespace-pre-wrap rounded-xl bg-black p-4 text-sm text-red-300"
+          ></pre>
+        </div>
+
+        <div class="rounded-2xl bg-slate-800 p-6">
+          <h2 class="mb-4 text-2xl font-bold text-green-400">
+            ✅ Error seguro
+          </h2>
+
+          <p class="mb-4 text-slate-300">
+            Muestra un mensaje genérico y registra el detalle en consola.
+          </p>
+
+          <button
+            onclick="loginSeguro()"
+            class="rounded-xl bg-green-600 px-5 py-3 font-bold hover:bg-green-700"
+          >
+            Probar error seguro
+          </button>
+
+          <pre
+            id="outputSeguro"
+            class="mt-5 min-h-40 whitespace-pre-wrap rounded-xl bg-black p-4 text-sm text-green-300"
+          ></pre>
+        </div>
+      </div>
+
+      <footer class="mt-8 rounded-2xl bg-blue-950 p-5 text-center text-blue-200">
+        Regla: el usuario necesita saber que ocurrió un problema; el desarrollador necesita saber cuál fue el problema.
+      </footer>
+    </section>
+  </main>
+  <script>
+
+    function loginInseguro() {
+        const output = document.getElementById("outputInseguro");
+
+        try {
+            const user = undefined;
+
+            if (!user) {
+            throw new Error("Usuario no encontrado en src/controllers/auth.js línea 42");
+            }
+        } catch (error) {
+            output.textContent = error.stack;
+        }
+    }
+
+    function loginSeguro() {
+        const output = document.getElementById("outputSeguro");
+
+        try {
+            const user = undefined;
+
+            if (!user) {
+            throw new Error("Usuario no encontrado en src/controllers/auth.js línea 42");
+            }
+        } catch (error) {
+            console.error("Error interno:", error);
+
+            output.textContent =
+            "Ha ocurrido un error. Inténtelo nuevamente más tarde.";
+        }
+    }
+
+  </script>
+</body>
+</html>

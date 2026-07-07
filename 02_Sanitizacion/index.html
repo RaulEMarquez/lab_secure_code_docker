@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>LAB - Sanitización</title>
+</head>
+<body>
+    <div class="w-full h-screen bg-gray">
+         <!-- Header -->
+        <header class="bg-slate-900 text-white shadow-lg ">
+            <div class="flex justify-between items-center px-8 py-6">
+                <div class="max-w-7xl ">
+                    <h1 class="text-4xl font-bold">
+                        🔐 LAB Secure Code
+                    </h1>
+    
+                    <p class="text-slate-300 mt-2">
+                        Validación de entradas
+                    </p>
+                </div>
+                <div>
+                    <a href="./">Menu </a>
+                </div>
+            </div>
+        </header>
+        <main class="w-full flex py-12 px-8 justify-center items-center">
+            <div class="w-1/2">
+                <div>
+                    <h1 class="font-bold text-center text-2xl">Mi blog</h1>
+                    <p class="my-2 text-justify">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Possimus, earum voluptatibus labore accusamus harum, reiciendis ea, natus fuga assumenda tempora praesentium! Assumenda adipisci perferendis neque, maiores sunt nostrum recusandae at?</p>
+                    <p class="my-2 text-justify">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod nulla expedita, repellendus molestiae tempore eos blanditiis beatae error ex quaerat, et quis ullam. Odit, tenetur illo quis voluptatibus possimus odio.</p>
+                    <form id="form" name="form" class=" border border-gray-300 rounded-md p-3 flex flex-col gap-6 bg-blue-50">
+                        <h1 class="font-bold text-lg text-center">Deja un comentario</h1>
+                        
+                        <div class="my2">
+                            <input autofocus type="text" class="bg-white h-10 w-full border border-gray-300 rounded-sm p-2" name="name" id="name" placeholder="Ingresa tu nombre">
+                        </div>
+                        <div class="my2">
+                            <input type="text" class="bg-white h-10 w-full border border-gray-300 rounded-sm p-2" name="email" id="email" placeholder="Ingresa tu correo">
+                        </div>
+                        <div class="my2">
+                            <textarea name="comment" id="comment" class="bg-white  w-full border border-gray-300 rounded-sm p-2" placeholder="Ingresa tu comentario" rows="5">
+    
+                            </textarea>
+                        </div>
+                        <div class="my2">
+                            <button type="submit" class="border border-gray-300 py-2 px-2 w-full rounded-sm bg-blue-200">Enviar</button>
+                        </div>
+                    </form>
+                    <div id="result" class="p-2 w-full text-center" style="color: green;"></div>
+                    <div id="error" class="p-2 w-full text-center" style="color: red;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+
+        function sanitizeText(str) { //https://ascii.cl/htmlcodes.htm
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#x27;',
+                "/": '&#x2F;'
+            };
+            return str.replace(/[&<>"'/]/g, (match) => map[match]);
+        }
+
+       const form = document.getElementById("form");
+
+       form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        let error = document.getElementById("error");
+        let result = document.getElementById("result");
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        let comment = document.getElementById("comment").value.trim();
+        // comment = sanitizeText(comment)
+        const body = { name, email, comment }
+        
+        try {
+            const response = await fetch("/api/serve", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+
+            const data = await response.json();
+            console.log("Respuesta del servidor:", data);
+            if(!data.ok) {
+                error.innerHTML = data.message;
+                return;
+            }
+            result.innerHTML = data.data.comment;
+        } catch (e) {
+            console.error("Error al enviar el formulario:", e);
+            error.innerHTML = e.message
+        }
+       });
+    </script>
+</body>
+</html>

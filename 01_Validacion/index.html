@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>LAB - Validacion</title>
+</head>
+<body>
+    <div class="w-full h-screen bg-gray">
+         <!-- Header -->
+        <header class="bg-slate-900 text-white shadow-lg ">
+            <div class="flex justify-between items-center px-8 py-6">
+                <div class="max-w-7xl ">
+                    <h1 class="text-4xl font-bold">
+                        🔐 LAB Secure Code
+                    </h1>
+    
+                    <p class="text-slate-300 mt-2">
+                        Validación de entradas
+                    </p>
+                </div>
+                <div>
+                    <a href="./">Menu </a>
+                </div>
+            </div>
+        </header>
+        <main class="w-full flex py-12 px-8 justify-center items-center">
+            <div class="w-1/2">
+                <form id="form" name="form" class=" border border-gray-300 rounded-md p-3 flex flex-col gap-6 bg-blue-50">
+                    <h1 class="font-bold text-lg text-center">Iniciar Sesi&oacute;n</h1>
+                    <div class="m-auto">
+                        <div class="rounded-full border border-gray h-20 w-20 flex items-center justify-center text-2xl font-bold">User</div>
+                    </div>
+                    <div class="my2">
+                        <input autofocus type="text" class="bg-white h-10 w-full border border-gray-300 rounded-sm p-2" name="user" id="user" placeholder="Ingresa tu usuario">
+                    </div>
+                    <div class="my2">
+                        <input type="text" class="bg-white h-10 w-full border border-gray-300 rounded-sm p-2" name="pass" id="pass" placeholder="Ingresa tu contraseña">
+                    </div>
+                    <div class="my2">
+                        <button type="submit" class="border border-gray-300 py-2 px-2 w-full rounded-sm bg-blue-200">Enviar</button>
+                    </div>
+                </form>
+                <div id="result" class="p-2 w-full text-center" style="color: green;"></div>
+                <div id="error" class="p-2 w-full text-center" style="color: red;"></div>
+            </div>
+        </main>
+    </div>
+    <script>
+       const form = document.getElementById("form");
+
+       form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        let error = document.getElementById("error");
+        let result = document.getElementById("result");
+
+        const user = document.getElementById("user").value.trim();
+        const pass = document.getElementById("pass").value.trim();
+
+
+        try {
+            const response = await fetch("/api/serve", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user, pass })
+            });
+
+            const data = await response.json();
+            console.log("Respuesta del servidor:", data);
+            if(!data.ok){
+                error.innerHTML = data.message;
+                return
+            }
+            result.innerHTML = JSON.stringify(data.data);
+            document.getElementById("user").value = ""
+            document.getElementById("pass").value = ""
+        } catch (e) {
+            console.error("Error al enviar el formulario:", e);
+            error.innerHTML = e.message;
+        }
+       });
+    </script>
+</body>
+</html>
