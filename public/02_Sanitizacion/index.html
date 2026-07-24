@@ -87,7 +87,10 @@
             const response = await fetch("/api/serve", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(body)
+                body: JSON.stringify({
+                    project: "02_Sanitizacion",
+                    data: body
+                })
             });
 
             const data = await response.json();

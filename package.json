@@ -1,0 +1,28 @@
+{
+  "name": "lab_secure_code",
+  "version": "1.0.0",
+  "description": "Repositorio creado como material de apoyo para la clase muestra del tema:",
+  "main": "serve.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run css\"",
+    "server": "node --watch server.js",
+    "css": "tailwindcss -i ./public/css/input.css -o ./public/css/output.css --watch",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/efren0193/lab_secure_code.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/efren0193/lab_secure_code/issues"
+  },
+  "homepage": "https://github.com/efren0193/lab_secure_code#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "concurrently": "^10.0.4",
+    "tailwindcss": "^4.3.3"
+  }
+}

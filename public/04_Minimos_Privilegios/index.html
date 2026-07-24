@@ -56,7 +56,10 @@ form.addEventListener("submit", async (event) => {
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ username })
+        body: JSON.stringify({ 
+            project: "04_Minimos_Privilegios",
+            data: { username }
+         })
     });
 
     const data = await response.json();

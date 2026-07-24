@@ -61,7 +61,10 @@
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ username, password })
+                body: JSON.stringify({ 
+                    project: "05_Autenticacion_Autorizacion",
+                    data: {username, password }
+                })
             });
 
             const data = await response.json();
@@ -88,7 +91,10 @@
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ token })
+                body: JSON.stringify({ 
+                    project: "05_Autenticacion_Autorizacion",
+                    data: {token}
+                 })
             });
 
             const data = await response.json();
